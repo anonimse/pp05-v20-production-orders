@@ -219,3 +219,10 @@
 - User delete does not remove foreign order: ожидание 200; факт 200; PASS.
 - User cannot list accounts: ожидание 403; факт 403; PASS.
 Учётная запись student с ролью User; заказ создан admin. Полный протокол: logs/user-ownership.json; сценарий: scripts/check_user_ownership.py.
+
+## Контейнерный запуск Docker — выполнено
+- Docker Desktop 4.102.0; Engine 29.10.1; Compose 5.8.1; MySQL 8.0.46 (mysql:8.0).
+- Основной контейнер: healthy; 21/21 Verifier, 28/28 HTTP/SQL, 7/7 User ownership.
+- После restart контейнера: operator20 сохранил 3/1; число заказов прежнее; затем разблокирован.
+- ZIP GitHub скачан без авторизации. Отдельные проект, том и БД pp05_dockerverify20: build/init успешны, 21/21 PASS.
+- Протоколы: logs/docker/run.txt, tests.txt, persistence.txt, clean-copy.txt, summary.json.

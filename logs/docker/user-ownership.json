@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Authenticated test account has role User",
+    "expected": "User",
+    "actual": "User",
+    "passed": true
+  },
+  {
+    "name": "Owner can read own order",
+    "expected": 200,
+    "actual": 200,
+    "passed": true
+  },
+  {
+    "name": "User cannot read foreign order",
+    "expected": 403,
+    "actual": 403,
+    "passed": true
+  },
+  {
+    "name": "Foreign order absent from User list",
+    "expected": false,
+    "actual": false,
+    "passed": true
+  },
+  {
+    "name": "User cannot change foreign order",
+    "expected": 403,
+    "actual": 403,
+    "passed": true
+  },
+  {
+    "name": "User delete does not remove foreign order",
+    "expected": 200,
+    "actual": 200,
+    "passed": true
+  },
+  {
+    "name": "User cannot list accounts",
+    "expected": 403,
+    "actual": 403,
+    "passed": true
+  }
+]

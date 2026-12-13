@@ -1,0 +1,9 @@
+  Определение проектов для восстановления...
+  Восстановлен C:\Users\matohin\Downloads\ПП_05\work\ProductionLab.csproj (за 541 мс).
+  ProductionLab -> C:\Users\matohin\Downloads\ПП_05\work\bin\Debug\net10.0\ProductionLab.dll
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:04.43

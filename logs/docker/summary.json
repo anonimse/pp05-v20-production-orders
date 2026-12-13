@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "desktop": "4.102.0",
+  "engine": "29.10.1",
+  "compose": "5.8.1",
+  "image": "mysql:8.0",
+  "installation": "E:\\Docker",
+  "data": "E:\\DockerData",
+  "teacher": 21,
+  "http": 28,
+  "ownership": 7,
+  "cleanTeacher": 21,
+  "containerRestart": "PASS",
+  "cleanDatabase": "pp05_dockerverify20"
+}

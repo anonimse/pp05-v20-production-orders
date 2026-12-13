@@ -1,0 +1,11 @@
+Before container restart:
+operator20	3	1
+2
+mysql: [Warning] Using a password on the command line interface can be insecure.
+
+After container restart:
+operator20	3	1
+2
+mysql: [Warning] Using a password on the command line interface can be insecure.
+
+PASS: account state and orders persisted; operator20 unblocked afterwards.

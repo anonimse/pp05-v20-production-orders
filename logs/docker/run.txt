@@ -1,0 +1,315 @@
+> E:/Docker/resources/bin/docker.exe version
+Client: Docker Engine - Community
+ Version:           29.10.1
+ API version:       1.57
+ Go version:        go1.27.4
+ Git commit:        c48360f
+ Built:             Tue Nov 24 19:49:13 2026
+ OS/Arch:           windows/amd64
+ Context:           desktop-linux
+
+Server: Docker Desktop 4.102.0 (247973)
+ Engine:
+  Version:          29.10.1
+  API version:      1.57 (minimum version 1.40)
+  Go version:       go1.27.4
+  Git commit:       54cd494
+  Built:            Tue Nov 24 19:44:43 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+
+Exit code: 0
+> E:/Docker/resources/bin/docker.exe compose version
+Docker Compose version v5.8.1
+
+Exit code: 0
+> E:/Docker/resources/bin/docker.exe compose ps
+NAME            IMAGE       COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+pp05-v20-db-1   mysql:8.0   "docker-entrypoint.s…"   db        55 seconds ago   Up 53 seconds (healthy)   127.0.0.1:33405->3306/tcp
+
+Exit code: 0
+> E:/Docker/resources/bin/docker.exe compose exec -T db mysql -uroot -pPractice05-local -e SELECT VERSION();
+VERSION()
+8.0.46
+mysql: [Warning] Using a password on the command line interface can be insecure.
+
+Exit code: 0
+> dotnet build
+  Определение проектов для восстановления...
+  Все проекты обновлены для восстановления.
+  ProductionLab -> C:\Users\matohin\Downloads\ПП_05\work\bin\Debug\net10.0\ProductionLab.dll
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:09.71
+
+Exit code: 0
+> dotnet run --project tests/Verifier.csproj
+C:\Program Files\dotnet\sdk\10.0.203\Microsoft.Common.CurrentVersion.targets(5395,5): warning MSB3026: не удалось скопировать "C:\Users\matohin\Downloads\ПП_05\work\tests\bin\Debug\net10.0\logs\http-checks.json" в "bin\Debug\net10.0\tests\bin\Debug\net10.0\logs\http-checks.json". Повторная попытка 1 начнется через 1000 мс. The process cannot access the file 'C:\Users\matohin\Downloads\ПП_05\work\tests\bin\Debug\net10.0\logs\http-checks.json' because it is being used by another process.  [C:\Users\matohin\Downloads\ПП_05\work\tests\Verifier.csproj]
+PASS Случайная соль; одинаковые пароли дают разные записи
+PASS Пользователь добавлен с нормализованным логином
+PASS Повтор логина отклонён с учётом регистра
+PASS Короткий пароль отклонён до записи
+PASS Пустой пароль не увеличивает счётчик
+PASS Первая ошибка пароля — счётчик 1
+PASS Вторая ошибка пазла — счётчик 2
+PASS Успех после двух ошибок сбрасывает счётчик
+PASS Два неверных условия одной попытки дают одну ошибку
+PASS Две ошибки ещё не блокируют
+PASS Третья ошибка блокирует
+PASS Блокировка сохранена в новом соединении
+PASS Снятие блокировки сбрасывает счётчик
+PASS Редактирование меняет имя и пароль
+PASS Независимый расчёт заказа: 8809,68
+PASS Изменённое количество пересчитывает итог
+PASS Ошибочная ссылка откатывает заголовок и строки
+PASS Заказ на производство связан с заказом покупателя
+PASS Два триггера записали создание и смену статуса
+PASS Повторный импорт сохраняет количество заказчиков
+PASS JSON addres перенесён в address
+ИТОГО PASS=21; FAIL=0
+
+Exit code: 0
+> python -X utf8 scripts/check_http.py
+PASS Добавление пользователя
+PASS Повтор логина
+PASS Редактирование без смены пароля
+PASS Пустой ввод
+PASS Неизвестный логин
+PASS Ошибка пароля 1
+PASS Ошибка пароля 2
+PASS Успех после двух ошибок
+PASS Ошибка пазла 1
+PASS Ошибка пазла 2
+PASS Ошибка пазла 3
+PASS Отзыв действующего сеанса
+PASS Перезапуск при блокировке
+PASS Снятие блокировки
+PASS HTTP: роль User
+PASS Стоимость Q=1
+PASS Стоимость Q=2
+PASS Стоимость Q=5
+PASS HTTP: чужой заказ
+PASS Количество 0
+PASS Откат ошибки FK
+PASS Процедуры и триггеры
+PASS CRUD заказа
+PASS Повтор импорта
+PASS Прямой JOIN — контрпример
+PASS Права роли чтения
+PASS Роль записи MySQL
+PASS Административная роль MySQL
+TOTAL PASS=28; FAIL=0
+
+Exit code: 0
+> python -X utf8 scripts/check_sql.py
++---------------+
+| mysql_version |
++---------------+
+| 8.0.46        |
++---------------+
++-----------+-------------------+
+| customers | first_string_code |
++-----------+-------------------+
+|         6 | 000000001         |
++-----------+-------------------+
++-----------+----------------------------------------+-------------+---------------------------------------------------+
+| id        | name                                   | inn         | address                                           |
++-----------+----------------------------------------+-------------+---------------------------------------------------+
+| 000000001 | ООО "Поставка"                         |             | г.Пятигорск                                       |
+| 000000002 | ООО "Кинотеатр Квант"                  | 26320045123 | г. Железноводск, ул. Мира, 123                    |
+| 000000003 | ООО "Ромашка"                          | 4140784214  | г. Омск, ул. Строителей, 294                      |
+| 000000008 | ООО "Новый JDTO"                       | 26320045111 | г. Железноводсу                                   |
+| 000000009 | ООО "Ипподром"                         | 5874045632  | г. Уфа, ул. Набережная,  37                       |
+| 000000010 | ООО "Ассоль"                           | 2629011278  | г. Калуга, ул. Пушкина, 94                        |
++-----------+----------------------------------------+-------------+---------------------------------------------------+
++----+---------------------------------------------------+-----------------+-----------------+
+| id | name                                              | material_cost   | operation_cost  |
++----+---------------------------------------------------+-----------------+-----------------+
+|  1 | Модуль производственный V20                       | 5739.6800000000 | 3070.0000000000 |
+|  2 | Комплект V20                                      |  335.0000000000 |  162.5000000000 |
++----+---------------------------------------------------+-----------------+-----------------+
++----+---------------------------+-----------------------------+----------+
+| id | customer                  | status                      | total    |
++----+---------------------------+-----------------------------+----------+
+|  3 | ООО "Поставка"            | В производстве              |  8809.68 |
+|  4 | ООО "Поставка"            | Новый                       | 17619.36 |
++----+---------------------------+-----------------------------+----------+
++----+----------+-------------+---------------------------------------------+
+| id | order_id | launch_date | department                                  |
++----+----------+-------------+---------------------------------------------+
+|  2 |        3 | 2026-12-13  | Основное подразделение                      |
++----+----------+-------------+---------------------------------------------+
++----+----------+------------+-----------------------------+---------------------+
+| id | order_id | old_status | new_status                  | changed_at          |
++----+----------+------------+-----------------------------+---------------------+
+|  4 |        3 | NULL       | Новый                       | 2026-12-13 12:12:27 |
+|  5 |        4 | NULL       | Новый                       | 2026-12-13 12:12:27 |
+|  6 |        5 | NULL       | Новый                       | 2026-12-13 12:12:27 |
+|  8 |        3 | Новый      | В производстве              | 2026-12-13 12:12:29 |
++----+----------+------------+-----------------------------+---------------------+
++------------------+
+| ROUTINE_NAME     |
++------------------+
+| sp_change_status |
+| sp_create_order  |
+| sp_unblock       |
++------------------+
++----------------+----------------+-----------------+-----------------+
+| material_cost  | operation_cost | total           | two_by_two_pass |
++----------------+----------------+-----------------+-----------------+
+| 335.0000000000 | 737.5000000000 | 1072.5000000000 |               1 |
++----------------+----------------+-----------------+-----------------+
++------------------+
+| wrong_two_by_two |
++------------------+
+|  2145.0000000000 |
++------------------+
++----------------------+--------------+---------------+
+| cost_before_rounding | rounded_once | rounding_pass |
++----------------------+--------------+---------------+
+|       497.5050000000 |      1492.52 |             1 |
++----------------------+--------------+---------------+
++----+----------------------+----------------+----------------+
+| id | name                 | material_cost  | operation_cost |
++----+----------------------+----------------+----------------+
+|  2 | Комплект V20         | 335.0000000000 | 162.5000000000 |
++----+----------------------+----------------+----------------+
+
+
+
+Exit code: 0
+> python -X utf8 scripts/check_user_ownership.py
+PASS Authenticated test account has role User
+PASS Owner can read own order
+PASS User cannot read foreign order
+PASS Foreign order absent from User list
+PASS User cannot change foreign order
+PASS User delete does not remove foreign order
+PASS User cannot list accounts
+TOTAL PASS=7; FAIL=0
+
+Exit code: 0
+> E:/Docker/resources/bin/docker.exe compose exec -T db mysql -uroot -pPractice05-local --batch --skip-column-names pp05_v20 -e UPDATE users SET failed_attempts=3,blocked=1 WHERE login='operator20';
+mysql: [Warning] Using a password on the command line interface can be insecure.
+
+Exit code: 0
+> E:/Docker/resources/bin/docker.exe compose exec -T db mysql -uroot -pPractice05-local --batch --skip-column-names pp05_v20 -e SELECT login,failed_attempts,blocked FROM users WHERE login='operator20'; SELECT COUNT(*) FROM orders;
+operator20	3	1
+2
+mysql: [Warning] Using a password on the command line interface can be insecure.
+
+Exit code: 0
+> E:/Docker/resources/bin/docker.exe compose restart db
+ Container pp05-v20-db-1 Restarting 
+ Container pp05-v20-db-1 Started 
+
+Exit code: 0
+> E:/Docker/resources/bin/docker.exe compose up -d --wait
+ Container pp05-v20-db-1 Running 
+ Container pp05-v20-db-1 Waiting 
+ Container pp05-v20-db-1 Healthy 
+
+Exit code: 0
+> E:/Docker/resources/bin/docker.exe compose exec -T db mysql -uroot -pPractice05-local --batch --skip-column-names pp05_v20 -e SELECT login,failed_attempts,blocked FROM users WHERE login='operator20'; SELECT COUNT(*) FROM orders;
+operator20	3	1
+2
+mysql: [Warning] Using a password on the command line interface can be insecure.
+
+Exit code: 0
+> E:/Docker/resources/bin/docker.exe compose exec -T db mysql -uroot -pPractice05-local --batch --skip-column-names pp05_v20 -e CALL sp_unblock((SELECT id FROM users WHERE login='operator20'));
+mysql: [Warning] Using a password on the command line interface can be insecure.
+
+Exit code: 0
+> E:/Docker/resources/bin/docker.exe compose stop
+ Container pp05-v20-db-1 Stopping 
+ Container pp05-v20-db-1 Stopped 
+
+Exit code: 0
+> E:/Docker/resources/bin/docker.exe compose up -d --wait
+ Network pp05-dockerverify20_default Creating 
+ Volume pp05-dockerverify20_db Creating 
+ Volume pp05-dockerverify20_db Created 
+ Network pp05-dockerverify20_default Created 
+ Container pp05-dockerverify20-db-1 Creating 
+ Container pp05-dockerverify20-db-1 Created 
+ Container pp05-dockerverify20-db-1 Starting 
+ Container pp05-dockerverify20-db-1 Started 
+ Container pp05-dockerverify20-db-1 Waiting 
+ Container pp05-dockerverify20-db-1 Healthy 
+
+Exit code: 0
+> dotnet build
+  Определение проектов для восстановления...
+  Восстановлен E:\DockerSetup\verify-docker20\pp05-v20-production-orders-main\ProductionLab.csproj (за 918 мс).
+  ProductionLab -> E:\DockerSetup\verify-docker20\pp05-v20-production-orders-main\bin\Debug\net10.0\ProductionLab.dll
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:04.63
+
+Exit code: 0
+> dotnet run --no-build -- --init
+Создана pp05_dockerverify20. Заказчиков: 6. Повторный импорт не создаёт дубликатов.
+
+Exit code: 0
+> dotnet run --project tests/Verifier.csproj
+PASS Случайная соль; одинаковые пароли дают разные записи
+PASS Пользователь добавлен с нормализованным логином
+PASS Повтор логина отклонён с учётом регистра
+PASS Короткий пароль отклонён до записи
+PASS Пустой пароль не увеличивает счётчик
+PASS Первая ошибка пароля — счётчик 1
+PASS Вторая ошибка пазла — счётчик 2
+PASS Успех после двух ошибок сбрасывает счётчик
+PASS Два неверных условия одной попытки дают одну ошибку
+PASS Две ошибки ещё не блокируют
+PASS Третья ошибка блокирует
+PASS Блокировка сохранена в новом соединении
+PASS Снятие блокировки сбрасывает счётчик
+PASS Редактирование меняет имя и пароль
+PASS Независимый расчёт заказа: 8809,68
+PASS Изменённое количество пересчитывает итог
+PASS Ошибочная ссылка откатывает заголовок и строки
+PASS Заказ на производство связан с заказом покупателя
+PASS Два триггера записали создание и смену статуса
+PASS Повторный импорт сохраняет количество заказчиков
+PASS JSON addres перенесён в address
+ИТОГО PASS=21; FAIL=0
+
+Exit code: 0
+> E:/Docker/resources/bin/docker.exe compose ps
+NAME                       IMAGE       COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+pp05-dockerverify20-db-1   mysql:8.0   "docker-entrypoint.s…"   db        28 seconds ago   Up 27 seconds (healthy)   127.0.0.1:33405->3306/tcp
+
+Exit code: 0
+> E:/Docker/resources/bin/docker.exe compose stop
+ Container pp05-dockerverify20-db-1 Stopping 
+ Container pp05-dockerverify20-db-1 Stopped 
+
+Exit code: 0
+> E:/Docker/resources/bin/docker.exe compose up -d --wait
+ Container pp05-v20-db-1 Starting 
+ Container pp05-v20-db-1 Started 
+ Container pp05-v20-db-1 Waiting 
+ Container pp05-v20-db-1 Healthy 
+
+Exit code: 0
+> E:/Docker/resources/bin/docker.exe compose ps
+NAME            IMAGE       COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+pp05-v20-db-1   mysql:8.0   "docker-entrypoint.s…"   db        2 minutes ago   Up 5 seconds (healthy)   127.0.0.1:33405->3306/tcp
+
+Exit code: 0

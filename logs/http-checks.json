@@ -1,0 +1,317 @@
+[
+  {
+    "name": "Добавление пользователя",
+    "before": "Учебная запись operator20",
+    "input": "POST /api/users",
+    "expected": "1 запись; 0/0",
+    "actual": "0/0",
+    "passed": true
+  },
+  {
+    "name": "Повтор логина",
+    "before": "operator20 существует",
+    "input": "OPERATOR20",
+    "expected": "HTTP 409",
+    "actual": 409,
+    "passed": true
+  },
+  {
+    "name": "Редактирование без смены пароля",
+    "before": "Оператор производства V20",
+    "input": "Новое имя; пустой пароль",
+    "expected": "HTTP 200; новое имя",
+    "actual": "Оператор смены V20",
+    "passed": true
+  },
+  {
+    "name": "Пустой ввод",
+    "before": "0/0",
+    "input": "operator20; пароль не записывается",
+    "expected": "401; 0/0",
+    "actual": [
+      401,
+      "0/0"
+    ],
+    "passed": true
+  },
+  {
+    "name": "Неизвестный логин",
+    "before": "0/0",
+    "input": "qa20_unknown; пароль не записывается",
+    "expected": "401; 0/0",
+    "actual": [
+      401,
+      "0/0"
+    ],
+    "passed": true
+  },
+  {
+    "name": "Ошибка пароля 1",
+    "before": "0/0",
+    "input": "Неверный пароль; верный пазл",
+    "expected": "401; 1/0",
+    "actual": [
+      401,
+      "1/0"
+    ],
+    "passed": true
+  },
+  {
+    "name": "Ошибка пароля 2",
+    "before": "1/0",
+    "input": "Неверный пароль; верный пазл",
+    "expected": "401; 2/0",
+    "actual": [
+      401,
+      "2/0"
+    ],
+    "passed": true
+  },
+  {
+    "name": "Успех после двух ошибок",
+    "before": "2/0",
+    "input": "Верный пароль и пазл",
+    "expected": "200; 0/0",
+    "actual": [
+      200,
+      "0/0"
+    ],
+    "passed": true
+  },
+  {
+    "name": "Ошибка пазла 1",
+    "before": "0/0",
+    "input": "Верный пароль; неверный пазл",
+    "expected": "401; 1/0",
+    "actual": [
+      401,
+      "1/0",
+      {
+        "success": false,
+        "message": "Вы ввели неверный логин или пароль. Пожалуйста проверьте ещё раз введенные данные",
+        "role": null
+      }
+    ],
+    "passed": true
+  },
+  {
+    "name": "Ошибка пазла 2",
+    "before": "1/0",
+    "input": "Верный пароль; неверный пазл",
+    "expected": "401; 2/0",
+    "actual": [
+      401,
+      "2/0",
+      {
+        "success": false,
+        "message": "Вы ввели неверный логин или пароль. Пожалуйста проверьте ещё раз введенные данные",
+        "role": null
+      }
+    ],
+    "passed": true
+  },
+  {
+    "name": "Ошибка пазла 3",
+    "before": "2/0",
+    "input": "Верный пароль; неверный пазл",
+    "expected": "401; 3/1",
+    "actual": [
+      401,
+      "3/1",
+      {
+        "success": false,
+        "message": "Вы заблокированы. Обратитесь к администратору",
+        "role": null
+      }
+    ],
+    "passed": true
+  },
+  {
+    "name": "Отзыв действующего сеанса",
+    "before": "Сеанс открыт до блокировки",
+    "input": "GET /api/orders",
+    "expected": "HTTP 403",
+    "actual": 403,
+    "passed": true
+  },
+  {
+    "name": "Перезапуск при блокировке",
+    "before": "Процесс 12628; 3/1",
+    "input": "Новый процесс 5640; правильный вход",
+    "expected": "401; 3/1",
+    "actual": [
+      401,
+      "3/1",
+      {
+        "success": false,
+        "message": "Вы заблокированы. Обратитесь к администратору",
+        "role": null
+      }
+    ],
+    "passed": true
+  },
+  {
+    "name": "Снятие блокировки",
+    "before": "3/1",
+    "input": "POST unblock; правильный вход",
+    "expected": "0/0; HTTP 200",
+    "actual": [
+      "0/0",
+      200
+    ],
+    "passed": true
+  },
+  {
+    "name": "HTTP: роль User",
+    "before": "Оператор авторизован",
+    "input": "GET и POST /api/users",
+    "expected": "403, 403",
+    "actual": [
+      403,
+      403
+    ],
+    "passed": true
+  },
+  {
+    "name": "Стоимость Q=1",
+    "before": "Нормы V20-01",
+    "input": "product=1; quantity=1",
+    "expected": "8809.68",
+    "actual": {
+      "order": 9,
+      "http": {
+        "total": 8809.68
+      },
+      "sql": "8809.68"
+    },
+    "passed": true
+  },
+  {
+    "name": "Стоимость Q=2",
+    "before": "Нормы V20-01",
+    "input": "product=1; quantity=2",
+    "expected": "17619.36",
+    "actual": {
+      "order": 10,
+      "http": {
+        "total": 17619.36
+      },
+      "sql": "17619.36"
+    },
+    "passed": true
+  },
+  {
+    "name": "Стоимость Q=5",
+    "before": "Нормы V20-01",
+    "input": "product=1; quantity=5",
+    "expected": "44048.40",
+    "actual": {
+      "order": 11,
+      "http": {
+        "total": 44048.4
+      },
+      "sql": "44048.40"
+    },
+    "passed": true
+  },
+  {
+    "name": "HTTP: чужой заказ",
+    "before": "Заказ оператора",
+    "input": "Запрос из другого сеанса admin",
+    "expected": "403",
+    "actual": 403,
+    "passed": true
+  },
+  {
+    "name": "Количество 0",
+    "before": "5",
+    "input": "quantity=0",
+    "expected": "400; число заказов прежнее",
+    "actual": [
+      400,
+      "5"
+    ],
+    "passed": true
+  },
+  {
+    "name": "Откат ошибки FK",
+    "before": [
+      "5",
+      "5",
+      "7"
+    ],
+    "input": "Несуществующий product=99999",
+    "expected": "400; заголовки, строки, аудит без изменений",
+    "actual": [
+      400,
+      [
+        "5",
+        "5",
+        "7"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "name": "Процедуры и триггеры",
+    "before": "Новый заказ",
+    "input": "PUT order 9: В производстве",
+    "expected": "Документ производства; 2 события",
+    "actual": "order_id\told_status\tnew_status\n9\tNULL\tНовый\n9\tНовый\tВ производстве",
+    "passed": true
+  },
+  {
+    "name": "CRUD заказа",
+    "before": "Создан, прочитан, изменён",
+    "input": "DELETE новый заказ 11",
+    "expected": "200; заказ удалён",
+    "actual": [
+      200,
+      "0"
+    ],
+    "passed": true
+  },
+  {
+    "name": "Повтор импорта",
+    "before": "6",
+    "input": "customers.json",
+    "expected": "6 → 6",
+    "actual": "Прочитано: 6; строк в БД: 6",
+    "passed": true
+  },
+  {
+    "name": "Прямой JOIN — контрпример",
+    "before": "5 материалов; 3 операции",
+    "input": "Прямой JOIN норм",
+    "expected": "32569.04 вместо 8809.68",
+    "actual": "32569.0400000000",
+    "passed": true
+  },
+  {
+    "name": "Права роли чтения",
+    "before": "pp05_reader",
+    "input": "SELECT; UPDATE",
+    "expected": "SELECT разрешён; UPDATE 1142",
+    "actual": [
+      "CURRENT_USER()\tCURRENT_ROLE()\npp05_reader@%\t`pp05_read`@`%`\nCOUNT(*)\n2",
+      "ERROR 1142 (42000) at line 1: UPDATE command denied to user 'pp05_reader'@'localhost' for table 'products'"
+    ],
+    "passed": true
+  },
+  {
+    "name": "Роль записи MySQL",
+    "before": "pp05_writer",
+    "input": "UPDATE без изменения",
+    "expected": "Разрешено",
+    "actual": "CURRENT_ROLE()\n`pp05_write`@`%`",
+    "passed": true
+  },
+  {
+    "name": "Административная роль MySQL",
+    "before": "pp05_owner",
+    "input": "SHOW GRANTS",
+    "expected": "pp05_admin",
+    "actual": "Grants for pp05_owner@%\nGRANT USAGE ON *.* TO `pp05_owner`@`%`\nGRANT ALL PRIVILEGES ON `pp05_v20`.* TO `pp05_owner`@`%`\nGRANT `pp05_admin`@`%` TO `pp05_owner`@`%`",
+    "passed": true
+  }
+]

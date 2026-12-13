@@ -209,3 +209,13 @@
 
 ## Чистая копия
 См. logs/clean-copy.txt: фактический способ получения и результаты.
+
+## Дополнительная проверка User и чужого заказа
+- Authenticated test account has role User: ожидание User; факт User; PASS.
+- Owner can read own order: ожидание 200; факт 200; PASS.
+- User cannot read foreign order: ожидание 403; факт 403; PASS.
+- Foreign order absent from User list: ожидание False; факт False; PASS.
+- User cannot change foreign order: ожидание 403; факт 403; PASS.
+- User delete does not remove foreign order: ожидание 200; факт 200; PASS.
+- User cannot list accounts: ожидание 403; факт 403; PASS.
+Учётная запись student с ролью User; заказ создан admin. Полный протокол: logs/user-ownership.json; сценарий: scripts/check_user_ownership.py.

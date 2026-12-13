@@ -4,3 +4,4 @@ tests/bin/
 tests/obj/
 __pycache__/
 logs/http-server.txt
+logs/ownership-server.txt
